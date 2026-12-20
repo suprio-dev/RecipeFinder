@@ -1,4 +1,3 @@
-import React from "react";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import RecipeDetail from "./pages/RecipeDetail";
@@ -11,7 +10,7 @@ function App() {
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/recipe/:id" element={<RecipeDetail/>} />
+        <Route path="/recipe/:id" element={<RecipeDetail />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </div>

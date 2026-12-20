@@ -1,8 +1,15 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from "react-router-dom";
 
 function RecipeCard({ recipe }) {
-  const {prepTimeMinutes,cookTimeMinutes,image,name,cuisine,difficulty,rating}=recipe;
+  const {
+    prepTimeMinutes,
+    cookTimeMinutes,
+    image,
+    name,
+    cuisine,
+    difficulty,
+    rating,
+  } = recipe;
   const totalTime = prepTimeMinutes + cookTimeMinutes;
 
   return (
@@ -10,15 +17,9 @@ function RecipeCard({ recipe }) {
       to={`/recipe/${recipe.id}`}
       className="bg-card border border-border rounded-md hover:border-accent overflow-hidden flex flex-col"
     >
-      <img
-        src={image}
-        alt={name}
-        className="h-48 w-full object-cover"
-      />
+      <img src={image} alt={name} className="h-48 w-full object-cover" />
       <div className="p-4 flex flex-col flex-1">
-        <h3 className="font-serif font-bold text-lg text-text mb-1">
-          {name}
-        </h3>
+        <h3 className="font-serif font-bold text-lg text-text mb-1">{name}</h3>
         <p className="text-sm text-muted mb-3">
           {cuisine} - {difficulty}
         </p>
@@ -30,7 +31,11 @@ function RecipeCard({ recipe }) {
             {rating}
           </span>
           <span className="flex items-center gap-1 text-muted">
-            <svg className="w-4 h-4 stroke-muted fill-none" strokeWidth="2" viewBox="0 0 24 24">
+            <svg
+              className="w-4 h-4 stroke-muted fill-none"
+              strokeWidth="2"
+              viewBox="0 0 24 24"
+            >
               <circle cx="12" cy="12" r="10" />
               <polyline points="12 6 12 12 16 14" />
             </svg>
