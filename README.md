@@ -1,3 +1,5 @@
+
+
 # 🍽️ Recipe Finder
 
 A modern and responsive recipe discovery application built with **React + Vite**. Recipe Finder allows users to explore a collection of recipes, browse different dishes, and access detailed information about individual recipes through a clean and intuitive interface.
@@ -96,6 +98,7 @@ React-Recipe-Project/
 ├── .gitignore
 ├── eslint.config.js
 ├── index.html
+├── LICENSE
 ├── package-lock.json
 ├── package.json
 └── README.md
@@ -117,3 +120,4 @@ React-Recipe-Project/
 ---
 
 **Built with React + Vite**
+
