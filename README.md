@@ -104,7 +104,8 @@ React-Recipe-Project/
 ├── LICENSE
 ├── package-lock.json
 ├── package.json
-└── README.md
+├── README.md
+└── vite.config.js
 ```
 
 ## 📖 Key Concepts Practiced
