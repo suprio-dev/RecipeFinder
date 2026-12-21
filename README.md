@@ -73,6 +73,9 @@ The project follows a component-based architecture that separates reusable UI co
 React-Recipe-Project/
 │
 ├── public/
+│   ├── favicon/
+│   │   └── favicon.ico
+│   │
 │   └── images/
 │       ├── recipe-1.svg
 │       ├── recipe-2.svg
