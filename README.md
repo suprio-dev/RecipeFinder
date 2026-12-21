@@ -1,10 +1,12 @@
-
-
 # 🍽️ Recipe Finder
 
 A modern and responsive recipe discovery application built with **React + Vite**. Recipe Finder allows users to explore a collection of recipes, browse different dishes, and access detailed information about individual recipes through a clean and intuitive interface.
 
 The application integrates the DummyJSON Recipes API to dynamically retrieve recipe data and uses React Router for seamless navigation between pages. It is designed with a reusable component-based architecture to keep the application organized, maintainable, and easy to extend.
+
+## 🌐 Live Demo
+
+**[Explore Recipe Finder](https://recipe-finder-suprio-dev.vercel.app/)**
 
 ## ✨ Features
 
@@ -48,26 +50,7 @@ https://dummyjson.com/recipes/{id}
 
 ## 🏗️ Project Architecture
 
-The project follows a component-based architecture that separates reusable UI components from individual application pages.
-
-### Components
-
-- **Navbar.jsx:** Handles the application's navigation interface and provides access to different sections.
-- **RecipeCard.jsx:** A reusable component responsible for displaying individual recipe information in a card layout.
-
-### Pages
-
-- **Home.jsx:** The main page where users can browse available recipes, explore the recipe collection, and load additional recipes.
-- **RecipeDetail.jsx:** Displays detailed information about a selected recipe by retrieving its ID from the URL and fetching the corresponding data from the API.
-- **NotFound.jsx:** Provides a fallback page for routes that do not match any available application page.
-
-### Application Entry Points
-
-- **App.jsx:** Defines the application's routing structure and connects the different pages and components.
-- **main.jsx:** Serves as the entry point of the React application and renders the root component.
-- **index.css:** Contains the application's global styling.
-
-## 📂 Folder Structure
+The project follows a component-based architecture that separates reusable UI components, application pages, and entry-point files.
 
 ```text
 React-Recipe-Project/
@@ -105,8 +88,26 @@ React-Recipe-Project/
 ├── package-lock.json
 ├── package.json
 ├── README.md
+├── vercel.json
 └── vite.config.js
 ```
+
+### Components
+
+- **Navbar.jsx:** Handles the application's navigation interface and provides access to different sections.
+- **RecipeCard.jsx:** A reusable component responsible for displaying individual recipe information in a card layout.
+
+### Pages
+
+- **Home.jsx:** The main page where users can browse available recipes, explore the recipe collection, and load additional recipes.
+- **RecipeDetail.jsx:** Displays detailed information about a selected recipe by retrieving its ID from the URL and fetching the corresponding data from the API.
+- **NotFound.jsx:** Provides a fallback page for routes that do not match any available application page.
+
+### Application Entry Points
+
+- **App.jsx:** Defines the application's routing structure and connects the different pages and components.
+- **main.jsx:** Serves as the entry point of the React application and renders the root component.
+- **index.css:** Contains the application's global styling.
 
 ## 📖 Key Concepts Practiced
 
@@ -123,5 +124,4 @@ React-Recipe-Project/
 
 ---
 
-**Built with React + Vite**
-
+**Built with React + Vite** 🚀
