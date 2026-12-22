@@ -11,7 +11,7 @@ function RecipeDetail() {
   async function fetchRecipe(params) {
     try {
       const { data } = await axios.get(`https://dummyjson.com/recipes/${id}`);
-      console.log(data);
+      
       setRecipe(data);
     } catch (error) {
       setErrorMessage("Could not load recipe details. Please try again.");

@@ -5,6 +5,9 @@ import axios from "axios";
 function Home() {
   const [recipes, setRecipes] = useState([]);
   const [total, setTotal] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [query, setQuery] = useState("");
 
   async function fetchRecipes(skipCount, query) {
     try {
@@ -14,10 +17,16 @@ function Home() {
       }
       const { data } = await axios.get(url);
       console.log(data);
-      setRecipes((prev) => [...prev, ...data.recipes]);
+      if (data.total === 0) setErrorMessage(`No recipes found for "${query}"`);
+      else setErrorMessage("");
+
+      if (query || skipCount === 0) setRecipes(data.recipes);
+      else setRecipes((prev) => [...prev, ...data.recipes]);
       setTotal(data.total);
     } catch (error) {
       console.log(error);
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -32,8 +41,13 @@ function Home() {
     let query = form.get("query").trim();
 
     if (query) {
-      fetchRecipes(0,query);
+      fetchRecipes(0, query);
+      setQuery(query);
+      setLoading(true);
+      return;
     }
+    setLoading(true);
+    fetchRecipes(0, "");
   }
 
   return (
@@ -49,13 +63,17 @@ function Home() {
           className="flex-1 border border-border rounded px-3 py-2 bg-card text-text outline-none focus:border-accent"
         />
         <button
-          type="button"
+          type="submit"
           className="bg-accent hover:bg-accent-hover text-white rounded px-4 py-2 font-medium"
         >
           Search
         </button>
       </form>
 
+      {loading && <p className="text-center py-6 text-muted">Loading...</p>}
+      {errorMessage && (
+        <p className="text-accent text-center">{errorMessage}</p>
+      )}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {recipes.map((recipe) => (
           <RecipeCard key={recipe.id} recipe={recipe} />
