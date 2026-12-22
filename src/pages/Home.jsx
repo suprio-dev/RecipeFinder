@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import RecipeCard from "../components/RecipeCard";
 import axios from "axios";
+import useLoading from "../hooks/useLoading";
 
 function Home() {
   const [recipes, setRecipes] = useState([]);
   const [total, setTotal] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const { loading, startLoading, stopLoading } = useLoading();
   const [errorMessage, setErrorMessage] = useState("");
   const [query, setQuery] = useState("");
   const searchRef = useRef(null);
@@ -26,7 +27,7 @@ function Home() {
     } catch (error) {
       setErrorMessage("Please try again later.");
     } finally {
-      setLoading(false);
+      stopLoading();
     }
   }
 
@@ -47,23 +48,20 @@ function Home() {
     if (query) {
       fetchRecipes(0, query);
       setQuery(query);
-      setLoading(true);
+      startLoading();
       return;
     }
     setQuery("");
-    setLoading(true);
+    startLoading();
     fetchRecipes(0, "");
   }
 
   return (
     <main className="min-h-screen bg-background">
-
       {/* Hero Section */}
       <section className="relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-5 md:px-10 pt-16 pb-14 md:pt-24 md:pb-20">
-
           <div className="max-w-3xl mx-auto text-center">
-
             <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 text-accent text-xs sm:text-sm font-semibold tracking-wide mb-7">
               <span>✦</span>
               DISCOVER YOUR NEXT FAVOURITE MEAL
@@ -71,9 +69,7 @@ function Home() {
 
             <h1 className="font-serif text-4xl sm:text-5xl md:text-7xl font-bold text-text leading-tight tracking-tight">
               Good food,
-              <span className="block text-accent italic">
-                great moments.
-              </span>
+              <span className="block text-accent italic">great moments.</span>
             </h1>
 
             <p className="mt-6 text-muted text-base md:text-lg leading-relaxed max-w-xl mx-auto">
@@ -109,16 +105,13 @@ function Home() {
             <p className="mt-5 text-xs text-muted">
               Find something delicious to cook today.
             </p>
-
           </div>
         </div>
       </section>
 
       {/* Recipe Collection */}
       <section className="max-w-7xl mx-auto px-5 md:px-10 pb-20">
-
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
-
           <div>
             <span className="text-accent text-xs font-bold tracking-[0.2em] uppercase">
               Explore & Enjoy
@@ -138,7 +131,6 @@ function Home() {
           <div className="text-sm text-muted font-medium">
             {total > 0 && `${total} recipes available`}
           </div>
-
         </div>
 
         {/* Loading */}
@@ -160,9 +152,7 @@ function Home() {
               No recipes found
             </h3>
 
-            <p className="text-muted mt-3 text-sm">
-              {errorMessage}
-            </p>
+            <p className="text-muted mt-3 text-sm">{errorMessage}</p>
 
             <p className="text-muted text-xs mt-4">
               Try searching with a different dish or ingredient.
@@ -194,12 +184,9 @@ function Home() {
             </button>
           </div>
         )}
-
       </section>
-
     </main>
   );
-
 }
 
 export default Home;
