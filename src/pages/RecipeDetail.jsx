@@ -6,7 +6,7 @@ import useLoading from "../hooks/useLoading";
 function RecipeDetail() {
   const { id } = useParams();
   const [recipe, setRecipe] = useState({});
-  const { loading, startLoading, stopLoading } = useLoading();
+  const { loading, stopLoading } = useLoading();
   const [errorMessage, setErrorMessage] = useState("");
 
   async function fetchRecipe(params) {
