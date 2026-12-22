@@ -20,7 +20,7 @@ function Home() {
       if (data.total === 0) setErrorMessage(`No recipes found for "${query}"`);
       else setErrorMessage("");
 
-      if (query || skipCount === 0) setRecipes(data.recipes);
+      if (skipCount === 0) setRecipes(data.recipes);
       else setRecipes((prev) => [...prev, ...data.recipes]);
       setTotal(data.total);
     } catch (error) {
@@ -46,6 +46,7 @@ function Home() {
       setLoading(true);
       return;
     }
+    setQuery("");
     setLoading(true);
     fetchRecipes(0, "");
   }
@@ -84,7 +85,7 @@ function Home() {
         <div className="text-center mt-8">
           <button
             type="submit"
-            onClick={() => fetchRecipes(recipes.length)}
+            onClick={() => fetchRecipes(recipes.length,query)}
             className="bg-accent hover:bg-accent-hover text-white rounded px-6 py-2 font-medium"
           >
             Load More
